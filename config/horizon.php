@@ -48,6 +48,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Horizon Token
+    |--------------------------------------------------------------------------
+    |
+    | A bearer token that opens Horizon without signing in, for a panel that
+    | reads its statistics (Ploi). Empty leaves Horizon to ADMIN_EMAILS only.
+    |
+    */
+
+    'token' => env('HORIZON_TOKEN'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Horizon Redis Connection
     |--------------------------------------------------------------------------
     |

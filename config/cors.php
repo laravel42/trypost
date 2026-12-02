@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+$horizonPath = env('HORIZON_PATH', 'horizon');
+
 return [
 
     /*
@@ -17,7 +19,7 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie', 'oauth/*', 'mcp/*', '.well-known/*'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'oauth/*', 'mcp/*', '.well-known/*', "{$horizonPath}/*"],
 
     'allowed_methods' => ['*'],
 

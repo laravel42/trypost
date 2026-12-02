@@ -65,3 +65,25 @@ test('horizon follows ADMIN_EMAILS regardless of email verification', function (
     expect(Gate::forUser($admin)->allows('viewHorizon'))->toBeTrue()
         ->and(Gate::forUser($user)->allows('viewHorizon'))->toBeFalse();
 });
+
+test('horizon opens without signing in for the HORIZON_TOKEN bearer token', function () {
+    config()->set('horizon.token', 'ploi-horizon-token');
+
+    $this->withToken('ploi-horizon-token')
+        ->get(route('horizon.index'))
+        ->assertOk();
+});
+
+test('horizon is forbidden to a guest whose bearer token does not match', function (?string $configuredToken, ?string $bearerToken) {
+    config()->set('horizon.token', $configuredToken);
+
+    $request = filled($bearerToken) ? $this->withToken($bearerToken) : $this;
+
+    $request->get(route('horizon.index'))
+        ->assertForbidden();
+})->with([
+    'another token' => ['ploi-horizon-token', 'another-token'],
+    'no token sent' => ['ploi-horizon-token', null],
+    'HORIZON_TOKEN empty and no token sent' => [null, null],
+    'HORIZON_TOKEN empty and a token sent' => ['', 'any-token'],
+]);
